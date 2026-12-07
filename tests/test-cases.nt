@@ -1110,168 +1110,176 @@ emborg with configs:
             >     Repository /⟪EMBORG⟫/tests/repositories does not exist.
         expected_type: error
 
-    harlequin:
-        args: --quiet --config test8 init
+# Borg 1.4.5 made changes that makes it invalid to use a symbolic link as the 
+# root directory.  So, these tests are removed.
+#     harlequin:
+#         args: --quiet --config test8 init
+#
+#     master:
+#         args: --quiet --config test8 create
+#
+#     chance:
+#         args: --quiet --config test8 list
+#         expected: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#         expected_type: regex
+#
+#     stockade:
+#         args: --quiet --config test8 files -D
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > \d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d.\d\d\d\d\d\d configs.symlink/subdir/(file|)
+#             > \d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d.\d\d\d\d\d\d configs.symlink/subdir/(file|)
+#                 # unfortunately, we cannot check the order because they were created
+#                 # at the same time
+#         expected_type: regex
+#
+#     sheikhdom:
+#         args: --quiet --config test8 files --date 1h --sort-by-name
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     complete:
+#         args: --quiet --config test8 files --date ⟪DATE⟫ --sort-by-name
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     diver:
+#         args: --quiet --config test8 files -O
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > \w+\s* configs.symlink/subdir/
+#             > \w+\s* configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     explain:
+#         args: --quiet --config test8 files -G
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > \w+\s* configs.symlink/subdir/
+#             > \w+\s* configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     savage:
+#         args: --quiet --config test8 files -K path
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     adapt:
+#         args: --quiet --config test8 files --name
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     novelty:
+#         args: --quiet --config test8 files --short
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     anatomy:
+#         args: --quiet --config test8 files --short
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     salesgirl:
+#         args: --quiet --config test8 files does-not-exist
+#         expected: emborg error: not contained in a source directory: does-not-exist.
+#         expected_type: error
+#
+#     draper:
+#         args: --quiet --config test8 files configs.symlink/subdir/file
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     devolve:
+#         args: --quiet --config test8 files configs.symlink/subdir
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     matrix:
+#         args: --quiet --config test8 files --recursive configs.symlink/subdir
+#         expected:
+#             > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#             > configs.symlink/subdir/
+#             > configs.symlink/subdir/file
+#         expected_type: regex
+#
+#     bathmat:
+#         remove: configs/subdir/file
+#         args: --quiet --config test8 extract -f configs.symlink/subdir/file
+#         cmp_dirs: STARTING_CONFIGS/subdir ./⟪EMBORG⟫/tests/configs/subdir
+#
+#     allot:
+#         remove: configs/subdir/file
+#         args: --quiet --config test8 extract -f /⟪EMBORG⟫/tests/configs.symlink/subdir/file
+#         cmp_dirs: STARTING_CONFIGS/subdir ./⟪EMBORG⟫/tests/configs/subdir
+#
+#     clutter:
+#         remove: configs/subdir
+#         args: --quiet --config test8 restore configs/subdir
+#         cmp_dirs: STARTING_CONFIGS/subdir configs/subdir
+#
+#     interior:
+#         remove: configs/subdir/file
+#         args: --quiet --config test8 restore configs/subdir/file
+#         cmp_dirs: STARTING_CONFIGS/subdir configs/subdir
+#
+#     craftsman:
+#         args: --quiet --config test8 mount
+#         cmp_dirs: EMBORG/configs.symlink/subdir configs.symlink/subdir
+#         dependencies: fuse
+#
+#     stretcher:
+#         args: --quiet --config test8 umount
+#         dependencies: fuse
+#
+#     acquaint:
+#         args: --quiet --config test8 borg list --glob-archives test8-* --short @repo
+#         expected: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
+#         expected_type: regex
+#
+#     panther:
+#         args: --quiet --config test9 create
+#         dependencies: borg1.2
+#
+#     archivist:
+#         args: --quiet --config test9 compact
+#         dependencies: borg1.2
+#
+#     planet:
+#         args: --quiet --config test9 prune
+#         dependencies: borg1.2
+#
+#     gable:
+#         args: --quiet --config test9 delete
+#         dependencies: borg1.2
 
-    master:
-        args: --quiet --config test8 create
-
-    chance:
-        args: --quiet --config test8 list
-        expected: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-        expected_type: regex
-
-    stockade:
-        args: --quiet --config test8 files -D
+    bleeder:
+        args: --quiet --config test0 init
         expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > \d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d.\d\d\d\d\d\d configs.symlink/subdir/(file|)
-            > \d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d.\d\d\d\d\d\d configs.symlink/subdir/(file|)
-                # unfortunately, we cannot check the order because they were created
-                # at the same time
-        expected_type: regex
-
-    sheikhdom:
-        args: --quiet --config test8 files --date 1h --sort-by-name
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    complete:
-        args: --quiet --config test8 files --date ⟪DATE⟫ --sort-by-name
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    diver:
-        args: --quiet --config test8 files -O
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > \w+\s* configs.symlink/subdir/
-            > \w+\s* configs.symlink/subdir/file
-        expected_type: regex
-
-    explain:
-        args: --quiet --config test8 files -G
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > \w+\s* configs.symlink/subdir/
-            > \w+\s* configs.symlink/subdir/file
-        expected_type: regex
-
-    savage:
-        args: --quiet --config test8 files -K path
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    adapt:
-        args: --quiet --config test8 files --name
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    novelty:
-        args: --quiet --config test8 files --short
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    anatomy:
-        args: --quiet --config test8 files --short
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    salesgirl:
-        args: --quiet --config test8 files does-not-exist
-        expected: emborg error: not contained in a source directory: does-not-exist.
-        expected_type: error
-
-    draper:
-        args: --quiet --config test8 files configs.symlink/subdir/file
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    devolve:
-        args: --quiet --config test8 files configs.symlink/subdir
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    matrix:
-        args: --quiet --config test8 files --recursive configs.symlink/subdir
-        expected:
-            > Archive: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-            > configs.symlink/subdir/
-            > configs.symlink/subdir/file
-        expected_type: regex
-
-    bathmat:
-        remove: configs/subdir/file
-        args: --quiet --config test8 extract -f configs.symlink/subdir/file
-        cmp_dirs: STARTING_CONFIGS/subdir ./⟪EMBORG⟫/tests/configs/subdir
-
-    allot:
-        remove: configs/subdir/file
-        args: --quiet --config test8 extract -f /⟪EMBORG⟫/tests/configs.symlink/subdir/file
-        cmp_dirs: STARTING_CONFIGS/subdir ./⟪EMBORG⟫/tests/configs/subdir
-
-    clutter:
-        remove: configs/subdir
-        args: --quiet --config test8 restore configs/subdir
-        cmp_dirs: STARTING_CONFIGS/subdir configs/subdir
-
-    interior:
-        remove: configs/subdir/file
-        args: --quiet --config test8 restore configs/subdir/file
-        cmp_dirs: STARTING_CONFIGS/subdir configs/subdir
-
-    craftsman:
-        args: --quiet --config test8 mount
-        cmp_dirs: EMBORG/configs.symlink/subdir configs.symlink/subdir
-        dependencies: fuse
-
-    stretcher:
-        args: --quiet --config test8 umount
-        dependencies: fuse
-
-    acquaint:
-        args: --quiet --config test8 borg list --glob-archives test8-* --short @repo
-        expected: test8-\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d
-        expected_type: regex
-
-    panther:
-        args: --quiet --config test9 create
-        dependencies: borg1.2
-
-    archivist:
-        args: --quiet --config test9 compact
-        dependencies: borg1.2
-
-    planet:
-        args: --quiet --config test9 prune
-        dependencies: borg1.2
-
-    gable:
-        args: --quiet --config test9 delete
-        dependencies: borg1.2
+            > run_before_borg on test0
+            > run_after_borg on test0
 
     close:
         # this is needed for the API tests
