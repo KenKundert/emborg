@@ -32,6 +32,7 @@ from inform import (
     dedent,
     display,
     done,
+    error,
     errors_accrued,
     full_stop,
     get_informer,
@@ -514,6 +515,16 @@ class Emborg:
 
         if not skip_checks:
             check_roots(roots, self.working_dir)
+
+        # borg no-longer supports symbolic links as roots
+        for root in roots:
+            if root.is_symlink():
+                error("a root directory must not be a symbolic link.", culprit=root)
+            elif root.parent.is_symlink():
+                error(
+                    "the parent of a root directory must not be a symbolic link.",
+                    culprit = root.parent
+                )
 
         if errors_accrued():
             raise Error("stopping due to previously reported errors.")

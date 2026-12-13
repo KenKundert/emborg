@@ -1492,6 +1492,9 @@ class InitializeCommand(Command):
         docopt(cls.USAGE, argv=[command] + args)
 
         # run borg
+        settings.resolve_patterns([])
+            # this is not really necessary, but it does some error checking
+
         borg = settings.run_borg(
             cmd="init", args=[settings.destination()], emborg_opts=options,
         )

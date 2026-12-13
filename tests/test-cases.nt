@@ -1110,8 +1110,16 @@ emborg with configs:
             >     Repository /⟪EMBORG⟫/tests/repositories does not exist.
         expected_type: error
 
+    harlequin:
+        args: --quiet --config test8 init
+        expected:
+            > emborg error: configs.symlink:
+            >     the parent of a root directory must not be a symbolic link.
+            > emborg error: stopping due to previously reported errors.
+        expected_type: error
+
 # Borg 1.4.5 made changes that makes it invalid to use a symbolic link as the 
-# root directory.  So, these tests are removed.
+# parent of a root directory.  So, these tests are removed.
 #     harlequin:
 #         args: --quiet --config test8 init
 #
