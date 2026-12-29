@@ -126,6 +126,8 @@ emborg without configs:
             >                             run
             >      run_after_last_backup: commands to run after last archive has been
             >                             created
+            > run_after_successful_backup: commands to run after archive has been
+            >                             successfully created
             >          run_before_backup: commands to run before archive is created
             >            run_before_borg: commands to run before first Borg command is
             >                             run
@@ -265,6 +267,8 @@ emborg with configs:
             >                             run
             >      run_after_last_backup: commands to run after last archive has been
             >                             created
+            > run_after_successful_backup: commands to run after archive has been
+            >                             successfully created
             >          run_before_backup: commands to run before archive is created
             >            run_before_borg: commands to run before first Borg command is
             >                             run
@@ -861,8 +865,7 @@ emborg with configs:
             > (?s:.*)
             > .* repository check, no problems found.
             > (?s:.*)
-            > Archive consistency check complete, no problems found.
-            > (?s:.*)
+            > Archive consistency check complete, no problems found.(?s:.*)
         expected_type: regex
 
     lobby:
