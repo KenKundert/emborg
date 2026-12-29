@@ -23,7 +23,6 @@ import os
 import sys
 from textwrap import dedent, fill
 import arrow
-from docopt import docopt
 from inform import (
     Color,
     Error,
@@ -52,7 +51,8 @@ from .preferences import (
     BORG_SETTINGS, DEFAULT_COMMAND, EMBORG_SETTINGS, PROGRAM_NAME
 )
 from .utilities import (
-    gethostname, pager, read_latest, two_columns, update_latest, when
+    gethostname, pager, read_cmd_line, read_latest,
+    two_columns, update_latest, when
 )
 
 
@@ -322,7 +322,7 @@ class BorgCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args, options_first=True)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args, options_first=True)
         borg_args = cmdline["<borg_args>"]
 
         # run borg
@@ -354,7 +354,7 @@ class BreakLockCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        docopt(cls.USAGE, argv=[command] + args)
+        read_cmd_line(cls.USAGE, argv=[command] + args)
 
         # run borg
         borg = settings.run_borg(
@@ -401,7 +401,7 @@ class CheckCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         archive = cmdline["<archive>"]
         check_all = cmdline["--all"]
         include_external_archives = cmdline["--include-external"]
@@ -465,7 +465,7 @@ class CompactCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         borg_opts = []
         if cmdline["--progress"] or settings.show_progress:
             borg_opts.append("--progress")
@@ -555,7 +555,7 @@ class CompareCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         mount_point = settings.as_path("default_mount_point")
         if not mount_point:
             raise Error("must specify default_mount_point setting to use this command.")
@@ -656,7 +656,7 @@ class ConfigsCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        docopt(cls.USAGE, argv=[command] + args)
+        read_cmd_line(cls.USAGE, argv=[command] + args)
 
         configs = Collection(settings.configurations)
         if configs:
@@ -700,7 +700,7 @@ class CreateCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         borg_opts = []
         show_stats = cmdline["--stats"] or settings.show_stats
         if cmdline["--list"]:
@@ -870,7 +870,7 @@ class DeleteCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         archives = cmdline["<archive>"]
         cache_only = ['--cache-only'] if cmdline['--cache-only'] else []
         if cmdline['--repo']:
@@ -948,7 +948,7 @@ class DiffCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         archive1 = cmdline["<archive1>"]
         archive2 = cmdline["<archive2>"]
         path = cmdline['<path>']
@@ -1057,7 +1057,7 @@ class DueCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         email = cmdline["--email"]
         config = settings.config_name
         backup_days = cmdline.get("--backup-days")
@@ -1195,7 +1195,7 @@ class DueCommand(Command):
     @classmethod
     def run_late(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         email = cmdline["--email"]
 
         # determine whether to give message for oldest or all configs
@@ -1327,7 +1327,7 @@ class ExtractCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         paths = cmdline["<path>"]
         archive = cmdline["--archive"]
         date = cmdline["--date"]
@@ -1392,7 +1392,7 @@ class HelpCommand(Command):
     @classmethod
     def run_early(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
 
         from .help import HelpMessage
 
@@ -1422,7 +1422,7 @@ class InfoCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         fast = cmdline["--fast"]
         archive = cmdline["<archive>"]
 
@@ -1488,7 +1488,7 @@ class InitializeCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        docopt(cls.USAGE, argv=[command] + args)
+        read_cmd_line(cls.USAGE, argv=[command] + args)
 
         # run borg
         settings.resolve_patterns([])
@@ -1527,7 +1527,7 @@ class ListCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         include_external_archives = cmdline["--include-external"]
 
         # run borg
@@ -1561,7 +1561,7 @@ class LogCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        docopt(cls.USAGE, argv=[command] + args)
+        read_cmd_line(cls.USAGE, argv=[command] + args)
 
         try:
             pager(settings.logfile.read_text())
@@ -1652,7 +1652,7 @@ class ManifestCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         path = cmdline["<path>"]
         archive = cmdline["--archive"]
         date = cmdline["--date"]
@@ -1903,7 +1903,7 @@ class MountCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         mount_point = cmdline["<mount_point>"]
         if mount_point:
             mount_point = settings.to_path(mount_point, resolve=False)
@@ -1975,7 +1975,7 @@ class PruneCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         include_external_archives = cmdline["--include-external"]
         borg_opts = []
         if cmdline["--stats"] or settings.show_stats:
@@ -2090,7 +2090,7 @@ class RestoreCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         paths = cmdline["<path>"]
         archive = cmdline["--archive"]
         date = cmdline["--date"]
@@ -2149,7 +2149,7 @@ class SettingsCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         show_available = cmdline["--available"]
         width = 26
         leader = (width+2)*' '
@@ -2220,7 +2220,7 @@ class UmountCommand(Command):
     @classmethod
     def run(cls, command, args, settings, options):
         # read command line
-        cmdline = docopt(cls.USAGE, argv=[command] + args)
+        cmdline = read_cmd_line(cls.USAGE, argv=[command] + args)
         mount_point = cmdline["<mount_point>"]
         if mount_point:
             mount_point = settings.to_path(mount_point, resolve=False)

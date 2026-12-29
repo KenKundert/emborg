@@ -40,7 +40,6 @@ Options:
 # Imports {{{1
 import os
 import sys
-from docopt import docopt
 from inform import (
     Error, Inform, LoggingCache, cull, display, error, os_error, terminate
 )
@@ -48,6 +47,7 @@ from . import __released__, __version__
 from .command import Command
 from .hooks import Hooks
 from .emborg import ConfigQueue, Emborg
+from .utilities import read_cmd_line
 
 # Globals {{{1
 version = f"{__version__} ({__released__})"
@@ -83,7 +83,7 @@ def main():
                 raise Error(os_error(e), codicil="Does the current working directory exist?")
 
             # read command line
-            cmdline = docopt(expanded_synopsis, options_first=True, version=version)
+            cmdline = read_cmd_line(expanded_synopsis, options_first=True, version=version)
             config = cmdline["--config"]
             command = cmdline["<command>"]
             args = cmdline["<args>"]

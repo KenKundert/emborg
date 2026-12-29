@@ -18,8 +18,10 @@
 
 # Imports {{{1
 import arrow
+import docopt
 import pwd
 import os
+import re
 import socket
 import nestedtext as nt
 from inform import Error, narrate, os_error, warn
@@ -236,3 +238,17 @@ def read_latest(path):
         return latest
     except nt.NestedTextError as e:
         raise Error(e)
+
+# read_cmd_line {{{1
+def read_cmd_line(synopsis, **kwargs):
+    try:
+        return docopt.docopt(synopsis, **kwargs)
+    except docopt.DocoptExit as e:
+        # perform surgery on returned message to extract offending argument
+        match = re.search(r"(?:Option|Argument)\([^,]+,\s*'([^']+)'", str(e))
+        if match:
+            msg = f"unrecognized or misplaced argument ‘{match.group(1)}’."
+        else:
+            msg = "invalid command syntax."
+        # raise Error(msg, codicil = e.usage)
+        raise Error(msg, codicil = synopsis)
