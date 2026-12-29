@@ -7,6 +7,12 @@ Latest development release
 | Released: 2026-06-28
 
 
+1.44 (2026-12-29)
+-----------------
+- Add :ref:`run_after_successful_backup <run_after_successful_backup>` setting.
+- Complain if the parent directory of a root is a symbolic link.
+
+
 1.43 (2026-06-28)
 -----------------
 - Fix issues in :ref:`emborg-overdue <emborg_overdue>` *hours*.
@@ -31,7 +37,6 @@ Latest development release
   earlier behavior that simply treated `~/.config/` as the configuration 
   directory if it exists.  No provision was made previously to support an 
   alternative data directory.
-- Add :ref:`run_after_successful_backup <run_after_successful_backup>` setting.
 
 .. note::
 
