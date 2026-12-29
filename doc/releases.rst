@@ -3,8 +3,8 @@ Releases
 
 Latest development release
 --------------------------
-| Version: 1.43
-| Released: 2026-06-28
+| Version: 1.44
+| Released: 2026-12-29
 
 
 1.44 (2026-12-29)

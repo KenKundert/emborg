@@ -3,8 +3,8 @@
 Emborg — Front-End to Borg Backup
 =================================
 
-| Version: 1.43
-| Released: 2026-06-28
+| Version: 1.44
+| Released: 2026-12-29
 | Please report all bugs and suggestions on GitHub_.
 
 
