@@ -1083,13 +1083,14 @@ determines whether the repository is local or remote.
 
 .. _run_after_backup:
 .. _run_after_last_backup:
+.. _run_after_successful_backup:
 
-run_after_backup, run_after_last_backup
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+run_after_backup, run_after_last_backup, run_after_successful_backup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Specifies commands that are to be run after the :ref:`create <create>` command 
-successfully completes.  These commands often recreate useful files that were 
-deleted by the :ref:`run_before_backup <run_before_backup>` commands.
+completes.  These commands often recreate useful files that were deleted by the 
+:ref:`run_before_backup <run_before_backup>` commands.
 
 May be specified as a list of strings or as a multi-line string with one command 
 per line (lines that begin with ``#`` are ignored).  If given as a string, 
@@ -1100,25 +1101,36 @@ redirections and pipelines are not available.
 The commands specified in *run_after_backup* are run each time an archive is 
 created whereas commands specified in *run_after_last_backup* are run only if 
 the configuration is run individually or if it is the last run in a composite 
-configuration.  For example, imagine a composite configuration *home* that 
-consists of two children, *local* and *remote*, and imagine that both are 
-configured to run the command *restore* after they are run.  If 
-*run_after_backup* is used to specify *restore*, then running ``emborg -c home 
-create`` results in *restore* being run twice, after both the *local* and 
-*remote* archives are created.  However, if *run_after_last_backup* is used, 
-*restore* is only run once, after the *remote* archive is created.  Generally, 
-one specifies identical commands to *run_after_last_backup* for each 
-configuration in a composite configuration with the intent that the commands 
-will be run only once regardless whether the configurations are run individually 
-or as a group.
+configuration.
+
+For example, imagine a composite configuration *home* that consists of two 
+children, *local* and *remote*, and imagine that both are configured to run the 
+command *restore* after they are run.  If *run_after_backup* is used to specify 
+*restore*, then running ``emborg -c home create`` results in *restore* being run 
+twice, after both the *local* and *remote* archives are created.  However, if 
+*run_after_last_backup* is used, *restore* is only run once, after the *remote* 
+archive is created.  Generally, one specifies identical commands to 
+*run_after_last_backup* for each configuration in a composite configuration with 
+the intent that the commands will be run only once regardless whether the 
+configurations are run individually or as a group.
+
+With both *run_after_backup* and *run_after_last_backup* the commands are run 
+immediately after the *Borg* *create* command completes and run whether the 
+archive creation was successful or not.  In contrast, 
+*run_after_successful_backup* commands are only run after a successful creation, 
+and the run after any attached *prune* or *check* commands complete.  If you are 
+running borg_space_ to record the size of your repository, this is the place to 
+run it from as the *latest* file that *Borg Space* relies on is updated just 
+before this hook is run.
+size of the repository is recorded during the *compact* command.
 
 For example, the following runs :ref:`borg space` after each back-up to record 
 the size history of your repository:
 
 .. code-block:: python
 
-    run_after_backup = [
-        'borg-space -r -m "Repository is now {{size:.2}}." {config_name}'
+    run_after_successful_backup = [
+        'borg-space --record {config_name}'
     ]
 
 

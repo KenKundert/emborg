@@ -94,6 +94,7 @@ EMBORG_SETTINGS = dict(
     report_diffs_cmd="shell command to use to report differences in files and directories",
     repository="path to remote directory that contains repository",
     run_after_backup="commands to run after archive has been created",
+    run_after_successful_backup="commands to run after archive has been successfully created",
     run_before_backup="commands to run before archive is created",
     run_after_last_backup="commands to run after last archive has been created",
     run_before_first_backup="commands to run before first archive is created",

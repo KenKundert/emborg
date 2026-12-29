@@ -31,6 +31,7 @@ Latest development release
   earlier behavior that simply treated `~/.config/` as the configuration 
   directory if it exists.  No provision was made previously to support an 
   alternative data directory.
+- Add :ref:`run_after_successful_backup <run_after_successful_backup>` setting.
 
 .. note::
 

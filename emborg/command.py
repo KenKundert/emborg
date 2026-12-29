@@ -721,17 +721,20 @@ class CreateCommand(Command):
                 )
 
         # run commands specified to be run before a backup
+        def run_hooks(setting):
+            for i, cmd in enumerate(settings.values(setting)):
+                narrate(f"staging {setting}[{i}] script")
+                try:
+                    Run(cmd, "SoEW")
+                except Error as e:
+                    e.reraise(culprit=(setting, i, cmd.split()[0]))
+
         prerequisite_settings = []
         if settings.is_first_config():
             prerequisite_settings.append("run_before_first_backup")
         prerequisite_settings.append("run_before_backup")
         for setting in prerequisite_settings:
-            for i, cmd in enumerate(settings.values(setting)):
-                narrate(f"staging {setting}[{i}] pre-backup script")
-                try:
-                    Run(cmd, "SoEW")
-                except Error as e:
-                    e.reraise(culprit=(setting, i, cmd.split()[0]))
+            run_hooks(setting)
 
         # run borg
         src_dirs = settings.src_dirs
@@ -758,12 +761,7 @@ class CreateCommand(Command):
                 if settings.is_last_config():
                     postrequisite_settings.append("run_after_last_backup")
                 for setting in postrequisite_settings:
-                    for i, cmd in enumerate(settings.values(setting)):
-                        narrate(f"staging {setting}[{i}] post-backup script")
-                        try:
-                            Run(cmd, "SoEW")
-                        except Error as e:
-                            e.reraise(culprit=(setting, i, cmd.split()[0]))
+                    run_hooks(setting)
 
         if cmdline["--fast"]:
             # update the date file
@@ -772,6 +770,16 @@ class CreateCommand(Command):
 
         # check and prune the archives if requested
         try:
+            # prune the repository if requested
+            activity = "pruning"
+            if settings.prune_after_create:
+                announce("Pruning repository ...")
+                prune = PruneCommand()
+                args = ["--stats"] if cmdline["--stats"] else []
+                prune_status = prune.run("prune", args, settings, options)
+            else:
+                prune_status = 0
+
             # check the archives if requested
             activity = "checking"
             check_status = 0
@@ -800,16 +808,6 @@ class CreateCommand(Command):
                 except Error:
                     check_status = 1
 
-            # prune the repository if requested
-            activity = "pruning"
-            if settings.prune_after_create:
-                announce("Pruning repository ...")
-                prune = PruneCommand()
-                args = ["--stats"] if cmdline["--stats"] else []
-                prune_status = prune.run("prune", args, settings, options)
-            else:
-                prune_status = 0
-
             # get the size of the repository
             activity = "sizing"
             # now output the information from borg about the repository
@@ -826,6 +824,7 @@ class CreateCommand(Command):
 
             # update the date file
             update_latest('create', settings.date_file, repo_size.render(prec='full'))
+            run_hooks("run_after_successful_backup")
 
         except Error as e:
             e.reraise(
